@@ -1,22 +1,35 @@
-# Open Cadence on Netlify
+# Cadence 1.1.0
 
-## Fix Page not found after Netlify Drop
+This release fixes installed copies staying on an older interface. The current app has **Home**, **Search**, and **Import playlist** in its sidebar, with **Version 1.1.0** near the bottom. The earlier interface has purple controls and **Service playlists**.
 
-1. [Download Cadence-Netlify.zip](./Cadence-Netlify.zip?raw=true). Sign in to GitHub with an account that can access this repository if asked.
-2. Return to your existing Netlify project.
-3. Drop **Cadence-Netlify.zip itself** into **Already built it?** or the project’s Deploys upload area. Do not extract it or upload the whole Windows package.
-4. Wait for **Published**, then open the project’s HTTPS app address.
+## Update the existing Netlify app
 
-This ZIP has index.html, assets, audio, artwork, icons, the manifest, and the offline worker directly at its root. Cadence-Install.zip is the separate Windows/all-files package; its app is nested under dist and uploading that entire package as a site causes a root404.
+1. [Download Cadence-1.1.0-Netlify.zip](./Cadence-1.1.0-Netlify.zip?raw=true). Sign in to GitHub with repository access if prompted.
+2. Open the existing **itiscadence** project in Netlify.
+3. Drop **Cadence-1.1.0-Netlify.zip itself** into **Already built it?** or the Deploys upload area. Keep it zipped.
+4. Wait for **Published**. Open **https://itiscadence.netlify.app** online, leave it open briefly while the update downloads, then reload once.
+5. Check for **Import playlist** and **Version 1.1.0**. Future releases offer **Update app**; manual checks are under **Install Cadence / App settings → Check for updates**.
 
-## Install the app
+The new offline worker takes over after the complete build downloads. It does not automatically reload a playing music session. Online navigation checks the published homepage; offline navigation keeps the complete saved build. Saved playlists and likes remain in the browser. Imported audio files must be selected again after a reload.
 
-Windows Edge: open your working HTTPS app link → **⋯ → Apps → Install this site as an app** → **Install**. Android Chrome: open the same link → **⋮ → Add to Home screen/Install app** → **Install**. Stay online briefly on first use to cache the six included demos.
+## If the browser still shows the purple interface
 
-## Windows without hosting
+Press **Ctrl+Shift+N** in Microsoft Edge and open **https://itiscadence.netlify.app** in the InPrivate window. This uses a fresh browser session without deleting the normal browser's library. If this shows the current design, the normal window is using an old offline copy.
 
-[Download Cadence-Install.zip](./Cadence-Install.zip?raw=true), extract it, install Node.js LTS22+ once, then double-click **Start Cadence.cmd**. Keep the launcher open. The full guide is **START HERE.html** inside that package.
+To replace that saved copy in the normal window: open the Cadence tab, press **F12**, select **Application** (possibly under **»**), choose **Service workers**, and click **Unregister** for **itiscadence.netlify.app**. Close the developer tools and refresh the Cadence tab. Unregistering this worker preserves local saved playlists and likes.
 
-## Features and limits
+## Install as an app
 
-Native CSV/pasted-song imports preserve order, repeats, and unresolved songs. Lyrics support exact full-recording synchronization and safe unsynced previews. Song-list import transfers metadata and matches, not Spotify recordings or subscription access. Local files remain session-only. Cadence is an installable web app (PWA); no APK/EXE is included.
+Windows Edge: **⋯ → Apps → Install this site as an app → Install**.
+
+Android Chrome: **⋮ → Add to Home screen / Install app → Install**.
+
+## Windows launcher
+
+[Download Cadence-Install.zip](./Cadence-Install.zip?raw=true), extract it, install Node.js LTS 22+ once, and double-click **Start Cadence.cmd**. Stop an older launcher before opening the new folder. Publishing to Netlify does not replace an older folder on the laptop.
+
+## Playlist import and lyrics
+
+Open **Import playlist → CSV or song list**. Choose a CSV/TSV export or paste `Song title — Artist`, then **Find songs & review → Create playlist**. Songs become a native Cadence playlist with order, repeats, and unresolved entries preserved. Matching transfers song metadata, local-file references, and promotional preview links, rather than Spotify recordings or subscription access.
+
+The microphone icon in the player opens LRCLIB lyrics. Full recordings with verified matching lyrics support timing and line seeking; previews stay unsynced. Online preview quality comes from the provider; original local FLAC/WAV files retain their source bytes. Cadence is an installed web app (PWA), without an APK/EXE.
